@@ -396,3 +396,17 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+if __name__ == "__main__":
+    # Allow starting the app with: `python server.py`
+    try:
+        import uvicorn
+
+        host = os.environ.get("HOST", "127.0.0.1")
+        port = int(os.environ.get("PORT", "8000"))
+        uvicorn.run("server:app", host=host, port=port, reload=True)
+    except Exception as e:
+        # If uvicorn isn't installed or running fails, print an explanatory message
+        print("Failed to start uvicorn. Run with `uvicorn server:app` or install uvicorn.")
+        raise
